@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<!-- saved from url=(0063)file:///C:/Users/gerar/Downloads/gemini-code-1781145309293.html -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Proyecto de Vida Personal - Modo Partida</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght=400;600;700&family=Press+Start+2P&display=swap');
+
+        :root {
+            --bg-color: #5C94FC; /* Azul cielo clásico de Mario */
+            --box-bg-yellow: #F8B800; /* Amarillo bloque sorpresa */
+            --box-bg-red: #E52521; /* Rojo Mario */
+            --dark-block: #212121;
+            --text-dark: #111111;
+            --text-light: #FFFFFF;
+            --pixel-border: 4px solid #000000;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            background-image: 
+                linear-gradient(to bottom, rgba(255,255,255,0.3) 0%, transparent 70%),
+                radial-gradient(circle at 80% 20%, #FFF 40px, transparent 41px);
+            color: var(--text-dark);
+            padding: 20px;
+        }
+
+        .game-container { max-width: 1000px; margin: 0 auto; }
+
+        header {
+            background-color: var(--box-bg-red);
+            border: var(--pixel-border);
+            box-shadow: 8px 8px 0px #000;
+            padding: 25px;
+            color: var(--text-light);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 22px;
+            margin-bottom: 15px;
+            text-shadow: 4px 4px 0px #000;
+        }
+
+        .verse {
+            font-style: italic; font-size: 14px; background: rgba(0,0,0,0.3);
+            padding: 10px; border-radius: 4px; display: inline-block;
+            margin-bottom: 20px; border-left: 4px solid var(--box-bg-yellow);
+        }
+
+        /* 🎮 NUEVA ZONA DE CONTROLES RETRO */
+        .game-controls {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .game-btn {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 11px;
+            padding: 12px 20px;
+            background-color: var(--box-bg-yellow);
+            color: #000;
+            border: 3px solid #000;
+            box-shadow: 4px 4px 0px #000;
+            cursor: pointer;
+            transition: transform 0.1s, box-shadow 0.1s;
+        }
+
+        .game-btn:active {
+            transform: translate(4px, 4px);
+            box-shadow: 0px 0px 0px #000;
+        }
+
+        .game-btn.btn-pdf {
+            background-color: #E52521;
+            color: #FFF;
+        }
+
+        .player-info {
+            background-color: var(--dark-block); border: var(--pixel-border);
+            padding: 15px; color: #FFF; display: grid;
+            grid-template-columns: 1fr 1fr; gap: 15px;
+        }
+
+        .player-info label {
+            font-family: 'Press Start 2P', monospace; font-size: 10px;
+            color: var(--box-bg-yellow); display: block; margin-bottom: 5px;
+        }
+
+        .player-info input, .game-date-input {
+            width: 100%; background: #333; border: 2px solid #555;
+            color: #FFF; padding: 8px; font-size: 14px;
+        }
+
+        .game-date-input {
+            background: #FFF;
+            color: #000;
+            border: 2px solid #000;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .mission-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-bottom: 30px; }
+
+        .card {
+            background-color: var(--box-bg-yellow); border: var(--pixel-border);
+            box-shadow: 6px 6px 0px #000; padding: 20px; display: flex; flex-direction: column;
+        }
+
+        .card h2 {
+            font-family: 'Press Start 2P', monospace; font-size: 12px;
+            margin-bottom: 15px; border-bottom: 3px dashed #000; padding-bottom: 8px;
+        }
+
+        textarea { width: 100%; height: 140px; border: 2px solid #000; padding: 10px; font-size: 14px; font-family: 'Poppins', sans-serif; }
+
+        /* Contenedor invisible en pantalla que sustituirá al textarea en el PDF */
+        .print-text-mirror {
+            display: none;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-size: 14px;
+            padding: 10px;
+            background: #FFF;
+            border: 2px solid #000;
+            color: #000;
+            min-height: 140px;
+        }
+
+        .support-section { background-color: #E2ECF7; border: var(--pixel-border); box-shadow: 6px 6px 0px #000; padding: 20px; margin-bottom: 30px; }
+        .support-section h2 { font-family: 'Press Start 2P', monospace; font-size: 12px; text-align: center; margin-bottom: 15px; }
+        .grid-3x3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+        .grid-item { background: #FFF; border: 3px solid #000; padding: 10px; position: relative; }
+        .grid-item span { font-family: 'Press Start 2P', monospace; font-size: 10px; background: var(--dark-block); color: #FFF; padding: 2px 6px; position: absolute; top:0; left:0; }
+        .grid-item input { width: 100%; border: none; padding-top: 15px; font-size: 14px; }
+
+        .full-width-card { background-color: #FF5722; border: var(--pixel-border); box-shadow: 6px 6px 0px #000; padding: 20px; color: #FFF; margin-bottom: 30px; }
+        .full-width-card h2 { font-family: 'Press Start 2P', monospace; font-size: 12px; margin-bottom: 15px; }
+
+        .table-section { background: #FFF; border: var(--pixel-border); box-shadow: 6px 6px 0px #000; padding: 20px; margin-bottom: 30px; overflow-x: auto; }
+        .table-section h2 { font-family: 'Press Start 2P', monospace; font-size: 12px; margin-bottom: 15px; }
+        .game-table { width: 100%; border-collapse: collapse; }
+        .game-table th, .game-table td { border: 2px solid #000; padding: 12px; }
+        .game-table th { background-color: var(--dark-block); color: #FFF; font-family: 'Press Start 2P', monospace; font-size: 9px; }
+        .game-table td.row-header { background-color: var(--box-bg-yellow); font-family: 'Press Start 2P', monospace; font-size: 9px; width: 180px; }
+
+        .save-indicator {
+            position: fixed; bottom: 15px; right: 15px; background: var(--dark-block);
+            color: #FFF; padding: 10px 15px; font-family: 'Press Start 2P', monospace; font-size: 8px;
+            border: 2px solid #FFF; box-shadow: 4px 4px 0px #000; z-index: 100;
+        }
+        .pulse { display: inline-block; width: 8px; height: 8px; background: #00FF00; border-radius: 50%; margin-right: 8px; animation: blink 1s infinite; }
+        @keyframes blink { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
+
+        /* ==========================================
+           🛡️ CONTROL DE IMPRESIÓN ABSOLUTO PARA PDF
+           ========================================== */
+        @media print {
+            body {
+                background-color: var(--bg-color) !important;
+                background-image: none !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                padding: 10px !important;
+            }
+
+            .game-controls, .save-indicator {
+                display: none !important;
+            }
+
+            header, .card, .support-section, .full-width-card, .table-section {
+                box-shadow: none !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            /* TRUCO MAESTRO: Ocultamos la caja de edición (textarea) que tiene el bug del scroll... */
+            textarea {
+                display: none !important;
+            }
+
+            /* ...Y mostramos el contenedor espejo que se estira infinitamente sin romperse */
+            .print-text-mirror {
+                display: block !important;
+                height: auto !important;
+            }
+
+            .player-info input {
+                background: #212121 !important;
+                color: #FFF !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="save-indicator"><span class="pulse"></span>PARTIDA GUARDADA EN TIEMPO REAL</div>
+
+    <div class="game-container">
+        <header>
+            <h1>MI PROYECTO DE VIDA PERSONAL</h1>
+            <div class="verse">"Encomienda a Jehová tus obras, y tus pensamientos serán afirmados." Proverbios 16:3</div>
+            
+            <div class="game-controls">
+                <button type="button" id="btn-pdf" class="game-btn btn-pdf">📄 EXPORTAR A PDF (COMPARTIR)</button>
+            </div>
+
+            <div class="player-info">
+                <div><label>JUGADOR:</label><input type="text" id="player-name" class="save-field"></div>
+                <div><label>FECHA DE INICIO:</label><input type="date" id="player-date" class="save-field"></div>
+            </div>
+        </header>
+
+        <div class="mission-grid">
+            <div class="card">
+                <h2>⭐ VISIÓN</h2>
+                <textarea id="vision-text" class="save-field" style="width: 438px; height: 80px;"></textarea>
+                <div id="mirror-vision-text" class="print-text-mirror">Graduarme como ingeniero en sistemas, conseguir un puesto alto en la empresa que trabajo, deseo destacarme como una persona empática y de beneficio para la sociedad.</div>
+            </div>
+            <div class="card" style="background-color: #4CAF50;">
+                <h2>⭐ MISIÓN</h2>
+                <textarea id="mision-text" class="save-field" style="width: 439px; height: 76px;"></textarea>
+                <div id="mirror-mision-text" class="print-text-mirror">Soy un trabajador y estudiante universitario, comprometido, lo que me podrá permitir alcanzar mis metas y ser útil en el desarrollo de mi familia, ciudad y país.</div>
+            </div>
+        </div>
+
+        <div class="mission-grid">
+            <div class="card style-alt">
+                <h2>⭐ PRINCIPIOS</h2>
+                <textarea id="principios-text" class="save-field" style="width: 433px; height: 242px;"></textarea>
+                <div id="mirror-principios-text" class="print-text-mirror">Trabajo Duro: Organizando mis tareas, dando siempre lo mejor poniendo en uso mis habilidades.
+
+Humildad: Reconocer mis errores, conocer mis debilidades
+
+Ahorro: Destinando una parte de mis ingresos, anticipando gastos futuros
+
+Compasión: Ayudar a las personas que lo necesitan
+
+Confianza en Dios: Confiar en Dios, reconocer mi debilidad, vivir bajo su guía y su fortaleza.</div>
+            </div>
+            <div class="card style-alt">
+                <h2>⭐ VALORES</h2>
+                <textarea id="valores-text" class="save-field" style="width: 441px; height: 243px;"></textarea>
+                <div id="mirror-valores-text" class="print-text-mirror">Respeto: Considerar y valorar a los demás, reconociendo sus derechos, intereses y dignidad.
+
+Responsabilidad: Asumir las consecuencias de nuestros actos y cumplir con nuestras obligaciones.
+
+Justicia: Buscar dar a cada persona lo que le corresponde o pertenece.
+
+Empatía: Comprender y compartir los sentimientos y experiencias de los demás.
+
+Solidaridad: Apoyar las causas o intereses ajenos.</div>
+            </div>
+        </div>
+
+        <div class="support-section">
+            <h2>ÁREAS DE APOYO PARA DESARROLLAR MI PROYECTO</h2>
+            <div class="grid-3x3">
+                <div class="grid-item"><span>1</span><input type="text" id="sup-1" class="save-field"></div>
+                <div class="grid-item"><span>2</span><input type="text" id="sup-2" class="save-field"></div>
+                <div class="grid-item"><span>3</span><input type="text" id="sup-3" class="save-field"></div>
+                <div class="grid-item"><span>4</span><input type="text" id="sup-4" class="save-field"></div>
+                <div class="grid-item"><span>5</span><input type="text" id="sup-5" class="save-field"></div>
+                <div class="grid-item"><span>6</span><input type="text" id="sup-6" class="save-field"></div>
+                <div class="grid-item"><span>7</span><input type="text" id="sup-7" class="save-field"></div>
+                <div class="grid-item"><span>8</span><input type="text" id="sup-8" class="save-field"></div>
+                <div class="grid-item"><span>9</span><input type="text" id="sup-9" class="save-field"></div>
+            </div>
+        </div>
+
+        <div class="full-width-card">
+            <h2>🎯 OBJETIVO DE MI VISIÓN</h2>
+            <textarea id="objective-vision" class="save-field"></textarea>
+            <div id="mirror-objective-vision" class="print-text-mirror">Ser un profesional, seleccionado para puestos altos, reconocido por mis habilidades, principios y valores</div>
+        </div>
+
+        <div class="table-section">
+            <h2>🏆 METAS (MUNDOS POR CONQUISTAR)</h2>
+            <table class="game-table">
+                <thead>
+                    <tr>
+                        <th>PLAZO / MUNDO</th>
+                        <th>DESCRIPCIÓN DE LA MISIÓN</th>
+                        <th>FECHA LÍMITE (TIMER)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="row-header" style="background-color: #FFCDD2;">A CORTO PLAZO</td>
+                        <td>
+                            <textarea id="meta-corto" class="save-field" placeholder="¿Qué vas a lograr en los próximos meses?"></textarea>
+                            <div id="mirror-meta-corto" class="print-text-mirror">Aprobar los primeros semestres de la carrera de Ingeniería en sistemas, con notas destacables, ser eficiente en mi trabajo.</div>
+                        </td>
+                        <td><input type="date" id="meta-corto-fecha" class="save-field game-date-input"></td>
+                    </tr>
+                    <tr>
+                        <td class="row-header" style="background-color: #FFF9C4;">A MEDIANO PLAZO</td>
+                        <td>
+                            <textarea id="meta-mediano" class="save-field" placeholder="Tu siguiente gran mundo..."></textarea>
+                            <div id="mirror-meta-mediano" class="print-text-mirror">Continuar y completar mi carrera universitaria, conseguir un mejor puesto en mi trabajo actual o optar a uno diferente acorde a mi carrera</div>
+                        </td>
+                        <td><input type="date" id="meta-mediano-fecha" class="save-field game-date-input"></td>
+                    </tr>
+                    <tr>
+                        <td class="row-header" style="background-color: #C8E6C9;">A LARGO PLAZO</td>
+                        <td>
+                            <textarea id="meta-largo" class="save-field" placeholder="La batalla final, tu gran meta..."></textarea>
+                            <div id="mirror-meta-largo" class="print-text-mirror">Obtener mi titulo, desempeñarme como gerente o coordinador en mi trabajo, continuar con los estudios de maestria</div>
+                        </td>
+                        <td><input type="date" id="meta-largo-fecha" class="save-field game-date-input"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="mission-grid">
+            <div class="card" style="background-color: #BBDEFB;">
+                <h2>PUNTOS FUERTES</h2>
+                <textarea id="puntos-fuertes" class="save-field" style="width: 442px; height: 82px;"></textarea>
+                <div id="mirror-puntos-fuertes" class="print-text-mirror">Cuento con un trabajo que me permite obtener los recursos y que me da libertad de tiempo para poder continuar estudiando y mejorando mis habilidades.</div>
+            </div>
+            <div class="card" style="background-color: #FFCCBC;">
+                <h2>PUNTOS DÉBILES U OBSTÁCULOS</h2>
+                <textarea id="puntos-debiles" class="save-field" style="width: 422px; height: 77px;"></textarea>
+                <div id="mirror-puntos-debiles" class="print-text-mirror">No contar con ascensos o perder mi trabajo.</div>
+            </div>
+        </div>
+
+        <div class="table-section">
+            <h2>🛡️ PRINCIPIOS PARA ALCANZAR MIS METAS</h2>
+            <table class="game-table">
+                <thead><tr><th>A CORTO PLAZO</th><th>A MEDIANO PLAZO</th><th>A LARGO PLAZO</th></tr></thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <textarea id="p-met-c" class="save-field" style="width: 223px; height: 68px;"></textarea>
+                            <div id="mirror-p-met-c" class="print-text-mirror">Planificación efectiva. responsabilidad, honradez, trabajo duro</div>
+                        </td>
+                        <td>
+                            <textarea id="p-met-m" class="save-field" style="width: 239px; height: 62px;"></textarea>
+                            <div id="mirror-p-met-m" class="print-text-mirror">Eficiencia, ahorro, ambición, perseverancia y paciencia</div>
+                        </td>
+                        <td>
+                            <textarea id="p-met-l" class="save-field" style="width: 279px; height: 51px;"></textarea>
+                            <div id="mirror-p-met-l" class="print-text-mirror">Trabajo duro, Ambición</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="table-section">
+            <h2>🎮 ESTRATEGIAS</h2>
+            <table class="game-table">
+                <thead><tr><th>OBJETIVO</th><th>A CORTO PLAZO</th><th>A MEDIANO PLAZO</th><th>A LARGO PLAZO</th></tr></thead>
+                <tbody>
+                    <tr><td>Para alcanzar mis metas</td><td><input type="text" id="e-a-c" class="save-field"></td><td><input type="text" id="e-a-m" class="save-field"></td><td><input type="text" id="e-a-l" class="save-field"></td></tr>
+                    <tr><td>Para vencer los obstáculos</td><td><input type="text" id="e-o-c" class="save-field"></td><td><input type="text" id="e-o-m" class="save-field"></td><td><input type="text" id="e-o-l" class="save-field"></td></tr>
+                    <tr><td>Para vencer los problemas</td><td><input type="text" id="e-p-c" class="save-field"></td><td><input type="text" id="e-p-m" class="save-field"></td><td><input type="text" id="e-p-l" class="save-field"></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="table-section">
+            <h2>📅 CRONOGRAMA</h2>
+            <table class="game-table">
+                <thead><tr><th>No.</th><th>Actividades</th><th>Corto</th><th>Mediano</th><th>Largo</th></tr></thead>
+                <tbody>
+                    <tr><td>1</td><td><input type="text" id="c-act-1" class="save-field"></td><td><input type="checkbox" id="c-c-1" class="save-field"></td><td><input type="checkbox" id="c-m-1" class="save-field"></td><td><input type="checkbox" id="c-l-1" class="save-field"></td></tr>
+                    <tr><td>2</td><td><input type="text" id="c-act-2" class="save-field"></td><td><input type="checkbox" id="c-c-2" class="save-field"></td><td><input type="checkbox" id="c-m-2" class="save-field"></td><td><input type="checkbox" id="c-l-2" class="save-field"></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="full-width-card" style="background-color: #9C27B0;">
+            <h2>📈 EVALUACIÓN DEL PROYECTO (Mis Avances)</h2>
+            <textarea id="project-eval" class="save-field"></textarea>
+            <div id="mirror-project-eval" class="print-text-mirror">- Estoy por completar el primer semestre de ingeniería en sistemas con buenas notas.
+
+- Me encuentro en capacitación para un mejor puesto.</div>
+        </div>
+        
+        <div class="card" style="background-color: #00BCD4; margin-bottom:40px;">
+            <h2>💡 ENUNCIADOS DE SABIDURÍA</h2>
+            <textarea id="wisdom-text" class="save-field"></textarea>
+            <div id="mirror-wisdom-text" class="print-text-mirror">Encomienda tu obra al Señor, y tendrás éxito (16:3)
+
+Trabaja con empeño y serás dirigente, se perezoso y nunca triunfaras (12:24)
+
+El trabajo arduo da prosperidad, solamente los necios viven en el ocio (12:11)
+
+La humildad y la reverencia para con el Señor te traerán sabiduría y honra. (15:33)</div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Función para clonar el contenido del textarea al contenedor del PDF
+            function updateMirror(textarea) {
+                const mirror = document.getElementById('mirror-' + textarea.id);
+                if (mirror) {
+                    mirror.textContent = textarea.value;
+                }
+            }
+
+            // Cargar datos guardados y escuchar cambios
+            document.querySelectorAll('.save-field').forEach(field => {
+                const saved = localStorage.getItem(field.id);
+                if (saved !== null) {
+                    if (field.type === 'checkbox') {
+                        field.checked = (saved === 'true');
+                    } else {
+                        field.value = saved;
+                        if (field.tagName.toLowerCase() === 'textarea') {
+                            updateMirror(field);
+                        }
+                    }
+                }
+                
+                // Escuchar cambios para guardar en LocalStorage y sincronizar el espejo
+                field.addEventListener('input', () => {
+                    localStorage.setItem(field.id, field.type === 'checkbox' ? field.checked : field.value);
+                    if (field.tagName.toLowerCase() === 'textarea') {
+                        updateMirror(field);
+                    }
+                });
+            });
+
+            // Disparador del PDF
+            document.getElementById('btn-pdf').addEventListener('click', () => {
+                // Sincronización de seguridad de última hora antes de imprimir
+                document.querySelectorAll('textarea.save-field').forEach(textarea => {
+                    updateMirror(textarea);
+                });
+
+                const originalTitle = document.title;
+                const playerName = document.getElementById('player-name').value || 'Gerardo_Sil';
+                
+                document.title = `Proyecto_de_Vida_${playerName.replace(/\s+/g, '_')}`;
+                window.print();
+                document.title = originalTitle;
+            });
+        });
+    </script>
+
+</body></html>
